@@ -10,8 +10,8 @@
 
 | 入口 | 用途 |
 | --- | --- |
-| `@lkz/k-ecosys-ui/tokens.css` | 亮暗色、边框、圆角、阴影、字体栈和缓动变量 |
-| `@lkz/k-ecosys-ui/shell.css` | `lkz-grid-background`、卡片、页头、导航、滑块和页脚 |
+| `@lkz/k-ecosys-ui/tokens.css` | 亮暗色、Blueprint Steel 强调色（`--accent`/`--focus`/`--card-glow`）、语义色、边框、圆角、阴影、字体栈和缓动变量 |
+| `@lkz/k-ecosys-ui/shell.css` | `lkz-grid-background`、卡片、页头（含 `lkz-page-header`）、导航、滑块、页脚与基础表单/选区交互样式 |
 | `@lkz/k-ecosys-ui/site-header` | 页头卡片容器，调用方提供站点内容与导航 |
 | `@lkz/k-ecosys-ui/site-footer` | 署名、版权和构建版本 |
 | `@lkz/k-ecosys-ui/segment-group` | 接收标签、选项数量和当前索引的分段容器 |

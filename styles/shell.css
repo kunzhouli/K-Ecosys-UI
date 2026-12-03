@@ -1,3 +1,14 @@
+::selection {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  color: var(--foreground);
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
 .lkz-grid-background {
   background: var(--grid-background);
   background-size: var(--grid-size) var(--grid-size);
@@ -8,6 +19,12 @@
   border-radius: var(--r-card);
   background: color-mix(in srgb, var(--surface) 95%, transparent);
   box-shadow: var(--shadow-sm);
+}
+
+.lkz-page-header {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--accent) 28%, transparent),
+    var(--shadow-sm);
 }
 
 @media (min-width: 640px) {
@@ -60,9 +77,11 @@
   }
 }
 
-.lkz-nav-chip:hover {
-  border-color: var(--accent);
-  background: var(--surface-strong);
+@media (hover: hover) {
+  .lkz-nav-chip:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 7%, var(--surface-strong));
+  }
 }
 
 .lkz-nav-chip-label {
@@ -117,8 +136,10 @@
   text-decoration: none;
 }
 
-.lkz-footer-author a:hover {
-  color: var(--foreground);
+@media (hover: hover) {
+  .lkz-footer-author a:hover {
+    color: var(--accent);
+  }
 }
 
 .lkz-footer-version {
@@ -190,7 +211,7 @@
 }
 
 .lkz-segment-choice:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--focus);
   outline-offset: -3px;
   box-shadow: none;
 }

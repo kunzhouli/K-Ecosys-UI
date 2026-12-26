@@ -49,6 +49,32 @@
 
 默认链接使用原生 a。LanguageSwitcher、PageShell、InteractiveToolCard 支持 linkComponent。Next.js 中给交互卡片注入 Link 时，在客户端组件内完成注入。站点自行处理路由、文案、定位和主题策略。使用 ToolIconButton 时提供 aria-label，表单控件使用 ToolField 或显式标签。
 
+## 主题控件（v0.4.0）
+
+每个应用根节点放置一个 `ThemeSync`，在它下面按需组合控件。加载上文的 controls 样式和 Tailwind 扫描配置。分段选择与单按钮共享状态，可同时使用，也可单独使用。
+
+```tsx
+"use client";
+
+import { ThemeSync, ThemeSwitch, ThemeToggle, ThemeStatus } from "@lkz/k-ecosys-ui";
+
+export function Appearance() {
+  return (
+    <ThemeSync solar>
+      <ThemeSwitch language="zh" compact />
+      <ThemeToggle language="zh" />
+      <ThemeStatus language="zh" />
+    </ThemeSync>
+  );
+}
+```
+
+- `theme-sync` 导出 ThemeSync、useSiteTheme。无参数时提供亮色、暗色、跟随设备，默认跟随设备。传 solar 时增加自动模式，默认自动。自动模式使用本地 06:00 和 18:00，或传入稳定的 getSolarSchedule 回调，异步返回含 sunriseIso 和 sunsetIso 的对象或 null。提供回调时默认启用 solar。到达日出、日落和本地午夜时重新读取，站点负责缓存当日数据。
+- `theme-switch` 提供分段选择，compact 在小屏隐藏图标。保留不使用 ThemeSync 的独立、受控和 managed 用法。
+- `theme-toggle` 提供循环切换按钮，`theme-status` 显示当前模式、实际亮暗和 Dark Reader 接管状态。两者需要 ThemeSync。
+- `theme` 导出 setThemeMode、getStoredThemeMode、darkSchemeQuery、模式列表与类型。ThemeSync 同步同页事件、跨标签页偏好和系统变化，兼容 theme-preference 与旧 theme。存储不可用时仅在当前页生效。
+- 为保持首屏一致，使用上述首屏脚本并在 html 设置 data-lkz-theme-legacy、data-lkz-dark-reader，四态站点同时设置 data-lkz-theme-default="auto"。
+
 ## 发布
 
-执行 npm run typecheck 和 npm run build，更新版本和锁文件后发布 Git 标签。消费站点锁定对应版本，例如 github:kunzhouli/K-Ecosys-UI#v0.3.0。Git 依赖安装时由 prepare 生成导出文件，CI 需要能读取共享仓库。
+执行 npm run typecheck 和 npm run build，更新版本和锁文件后发布 Git 标签。消费站点锁定对应版本，例如 github:kunzhouli/K-Ecosys-UI#v0.4.0。Git 依赖安装时由 prepare 生成导出文件，CI 需要能读取共享仓库。

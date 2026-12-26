@@ -3,14 +3,11 @@
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useEffect, useSyncExternalStore } from "react";
 import { SegmentGroup } from "./segment-group.js";
+import { darkSchemeQuery, deviceModes, setThemeMode, themeModeChange, themeModes, type ThemeMode } from "./theme.js";
+import { useThemeContext } from "./theme-sync.js";
 
-export const themeModeChange = "theme-mode-change";
-export type ThemeMode = "light" | "dark" | "auto" | "system";
+export { themeModeChange, type ThemeMode };
 type Language = "zh" | "en";
-
-const deviceQuery = "(prefers-color-scheme: dark)";
-const deviceModes: ThemeMode[] = ["light", "dark", "system"];
-const solarModes: ThemeMode[] = ["light", "dark", "auto", "system"];
 
 const labels = {
   zh: { theme: "主题", light: "亮色", dark: "暗色", auto: "自动", system: "跟随设备" },
@@ -35,7 +32,10 @@ function currentLanguage(): Language {
 }
 
 function setDeviceMode(mode: ThemeMode, media: MediaQueryList) {
-  const theme = mode === "system" ? (media.matches ? "dark" : "light") : mode;
+  const hour = new Date().getHours();
+  const theme = mode === "auto"
+    ? (hour < 6 || hour >= 18 ? "dark" : "light")
+    : mode === "system" ? (media.matches ? "dark" : "light") : mode;
   const { dataset } = document.documentElement;
   dataset.themeMode = mode;
   dataset.theme = theme;
@@ -50,11 +50,27 @@ interface ThemeSwitchProps {
   solar?: boolean;
   managed?: boolean;
   className?: string;
+  compact?: boolean;
 }
 
-export function ThemeSwitch({ language, mode, onChange, solar = false, managed = false, className }: ThemeSwitchProps) {
+export function ThemeSwitch(props: ThemeSwitchProps) {
+  const context = useThemeContext();
+  if (context && props.mode === undefined && !props.managed) {
+    return (
+      <SwitchControl
+        {...props}
+        solar={context.solar}
+        mode={context.mode}
+        onChange={props.onChange ?? setThemeMode}
+      />
+    );
+  }
+  return <SwitchControl {...props} />;
+}
+
+function SwitchControl({ language, mode, onChange, solar = false, managed = false, compact, className }: ThemeSwitchProps) {
   const fallback = solar ? "auto" : "system";
-  const modes = solar ? solarModes : deviceModes;
+  const modes: readonly ThemeMode[] = solar ? themeModes : deviceModes;
   const documentMode = useSyncExternalStore(subscribe, currentMode, () => fallback);
   const documentLanguage = useSyncExternalStore(subscribe, currentLanguage, (): Language => "zh");
   const selected = mode ?? modes.find((item) => item === documentMode) ?? fallback;
@@ -62,14 +78,14 @@ export function ThemeSwitch({ language, mode, onChange, solar = false, managed =
 
   useEffect(() => {
     if (managed || mode !== undefined) return;
-    const media = window.matchMedia(deviceQuery);
+    const media = window.matchMedia(darkSchemeQuery);
     const onDeviceChange = () => {
       if (currentMode() === "system") setDeviceMode("system", media);
     };
     const onStorage = (event: StorageEvent) => {
       if (event.key !== null && event.key !== "theme-mode") return;
       const stored = event.newValue;
-      setDeviceMode(stored === "light" || stored === "dark" ? stored : "system", media);
+      setDeviceMode(modes.find((item) => item === stored) ?? fallback, media);
     };
     media.addEventListener("change", onDeviceChange);
     window.addEventListener("storage", onStorage);
@@ -77,7 +93,7 @@ export function ThemeSwitch({ language, mode, onChange, solar = false, managed =
       media.removeEventListener("change", onDeviceChange);
       window.removeEventListener("storage", onStorage);
     };
-  }, [managed, mode]);
+  }, [fallback, managed, mode, modes]);
 
   function select(next: ThemeMode) {
     if (onChange) {
@@ -88,12 +104,17 @@ export function ThemeSwitch({ language, mode, onChange, solar = false, managed =
       try {
         localStorage.setItem("theme-mode", next);
       } catch { /* The active page can still switch themes. */ }
-      setDeviceMode(next, window.matchMedia(deviceQuery));
+      setDeviceMode(next, window.matchMedia(darkSchemeQuery));
     }
   }
 
   return (
-    <SegmentGroup label={copy.theme} count={modes.length} selectedIndex={modes.indexOf(selected)} className={className}>
+    <SegmentGroup
+      label={copy.theme}
+      count={modes.length}
+      selectedIndex={modes.indexOf(selected)}
+      className={[compact && "lkz-theme-compact", className].filter(Boolean).join(" ")}
+    >
       {modes.map((item) => {
         const Icon = item === "auto" ? null : icons[item];
         return (

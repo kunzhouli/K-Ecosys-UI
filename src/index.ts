@@ -1,8 +1,12 @@
 export { SegmentGroup } from "./segment-group.js";
 export { SiteHeader } from "./site-header.js";
 export { SiteFooter } from "./site-footer.js";
-export { ThemeSwitch, themeModeChange } from "./theme-switch.js";
-export type { ThemeMode } from "./theme-switch.js";
+export { ThemeSwitch } from "./theme-switch.js";
+export * from "./theme.js";
+export { ThemeSync, useSiteTheme } from "./theme-sync.js";
+export type { ThemeState, ThemeSyncProps } from "./theme-sync.js";
+export { ThemeToggle } from "./theme-toggle.js";
+export { ThemeStatus } from "./theme-status.js";
 export * from "./tool-kit.js";
 export * from "./select-menu.js";
 export * from "./corner-frame.js";

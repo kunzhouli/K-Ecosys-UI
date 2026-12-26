@@ -1,6 +1,6 @@
 {
   "name": "@lkz/k-ecosys-ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "files": [
     "dist",
@@ -20,7 +20,17 @@
     "./theme-init": "./dist/theme-init.js",
     "./theme-init.js": "./scripts/theme-init.js",
     "./tokens.css": "./styles/tokens.css",
-    "./shell.css": "./styles/shell.css"
+    "./shell.css": "./styles/shell.css",
+    "./tool-kit": "./dist/tool-kit.js",
+    "./select-menu": "./dist/select-menu.js",
+    "./corner-frame": "./dist/corner-frame.js",
+    "./progressive-background": "./dist/progressive-background.js",
+    "./page-url": "./dist/page-url.js",
+    "./language-switcher": "./dist/language-switcher.js",
+    "./interactive-tool-card": "./dist/interactive-tool-card.js",
+    "./tool-card": "./dist/tool-card.js",
+    "./page-shell": "./dist/page-shell.js",
+    "./controls.css": "./styles/controls.css"
   },
   "peerDependencies": {
     "react": ">=19"

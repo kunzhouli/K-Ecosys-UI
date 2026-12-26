@@ -1,0 +1,391 @@
+.site-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-right: max(1rem, env(safe-area-inset-right));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  padding-left: max(1rem, env(safe-area-inset-left));
+}
+
+.type-tech-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.type-meta-label {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.motion-surface:is(a[href], button:not(:disabled)) {
+  transition:
+    background-color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.motion-button:is(a[href], button:not(:disabled)) {
+  transition:
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    transform 180ms var(--ease-spring);
+}
+
+.motion-surface:is(a[href], button:not(:disabled)):active,
+.motion-button:is(a[href], button:not(:disabled)):active {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: 90ms;
+}
+
+.interactive-tool-card {
+  position: relative;
+  isolation: isolate;
+  --card-rotate-x: 0deg;
+  --card-rotate-y: 0deg;
+  --card-pointer-x: 50%;
+  --card-pointer-y: 50%;
+  --card-pointer-opacity: 0;
+}
+
+.interactive-tool-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--card-pointer-x) var(--card-pointer-y),
+    color-mix(in srgb, var(--card-glow) 9%, transparent),
+    transparent 62%
+  );
+  opacity: var(--card-pointer-opacity);
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-out);
+}
+
+:root[data-theme="dark"] .interactive-tool-card::before {
+  background: radial-gradient(
+    circle at var(--card-pointer-x) var(--card-pointer-y),
+    color-mix(in srgb, var(--card-glow) 13%, transparent),
+    transparent 62%
+  );
+}
+
+.interactive-tool-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.copy-feedback {
+  animation: feedback-enter 220ms var(--ease-spring) both;
+}
+
+.select-menu-enter {
+  transform-origin: top center;
+  animation: menu-enter 180ms var(--ease-out) both;
+}
+
+@keyframes feedback-enter {
+  from { opacity: 0.45; transform: translateY(3px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes menu-enter {
+  from { opacity: 0; transform: translateY(-5px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.lkz-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) 5%, transparent),
+    var(--shadow-sm);
+}
+
+.lkz-subsurface {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--background);
+}
+
+.lkz-input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  padding-inline: 0.75rem;
+  color: var(--foreground);
+  outline: none;
+  transition:
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    background-color 180ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .lkz-input:not(:disabled, :read-only):hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  }
+}
+
+.lkz-input:focus,
+.lkz-input:focus-visible {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--focus);
+}
+
+.lkz-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.lkz-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .lkz-button:not(:disabled):hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 7%, var(--surface-strong));
+  }
+}
+
+.lkz-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.lkz-button[data-copied="true"]:not(.lkz-button-primary) {
+  border-color: color-mix(in srgb, var(--success) 48%, var(--border));
+  color: var(--success);
+}
+
+.lkz-button-primary {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .lkz-button-primary:not(:disabled):hover {
+    border-color: var(--foreground);
+    background: color-mix(in srgb, var(--foreground) 86%, var(--background));
+  }
+}
+
+.lkz-button-pill {
+  height: 2.75rem;
+  padding-inline: 0.85rem;
+  border-radius: var(--r-pill);
+  font-size: 0.75rem;
+}
+
+.lkz-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .lkz-icon-button:not(:disabled):hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface-strong));
+    color: var(--accent);
+  }
+}
+
+.lkz-icon-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.lkz-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--accent) 8%, var(--background));
+  padding: 0.25rem 0.625rem;
+  color: var(--accent);
+}
+
+.lkz-check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition:
+    border-color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out);
+}
+
+.lkz-check-row:has(:checked) {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+}
+
+@media (hover: hover) {
+  .lkz-check-row:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 7%, var(--surface-strong));
+  }
+}
+
+.lkz-check-row:focus-within {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--focus);
+}
+
+.lkz-empty-state {
+  display: grid;
+  place-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1.25rem;
+  border: 1px dashed color-mix(in srgb, var(--accent) 24%, var(--border));
+  border-radius: var(--r-md);
+  background: var(--background);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+.lkz-notice {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--background);
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+.lkz-notice-warning {
+  border-color: color-mix(in srgb, var(--amber) 36%, var(--border));
+  background: color-mix(in srgb, var(--amber) 6%, var(--background));
+  color: var(--amber);
+}
+
+.lkz-notice-danger {
+  border-color: color-mix(in srgb, var(--danger) 36%, var(--border));
+  background: color-mix(in srgb, var(--danger) 6%, var(--background));
+  color: var(--danger);
+}
+
+:is(a[href], button:not(:disabled)) .motion-icon,
+:is(a[href], button:not(:disabled)) .motion-arrow,
+:is(a[href], button:not(:disabled)) .motion-arrow-external {
+  transition:
+    transform 220ms var(--ease-spring),
+    color 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-surface:is(a[href], button:not(:disabled)):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .motion-button:is(a[href], button:not(:disabled)):hover {
+    transform: translateY(-1px);
+  }
+
+  .interactive-tool-card:is(a[href]):hover {
+    transform: perspective(900px) translateY(-2px) rotateX(var(--card-rotate-x)) rotateY(var(--card-rotate-y));
+  }
+
+  .interactive-tool-card:is(a[href]):hover .motion-arrow {
+    transform: translateX(3px);
+  }
+
+  .interactive-tool-card:is(a[href]):hover .motion-arrow-external {
+    transform: translate(2px, -2px);
+  }
+
+  .interactive-tool-card:is(a[href]):active,
+  .motion-button:is(a[href], button:not(:disabled)):active {
+    transform: translateY(1px) scale(0.985);
+  }
+}
+
+@media (min-width: 640px) {
+  .site-page {
+    padding-top: max(1.5rem, env(safe-area-inset-top));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-page {
+    padding-right: max(2rem, env(safe-area-inset-right));
+    padding-left: max(2rem, env(safe-area-inset-left));
+  }
+}
+
+:where(.motion-button, .interactive-tool-card):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-button,
+  .motion-surface,
+  .interactive-tool-card::before,
+  .interactive-tool-card *,
+  .select-menu-enter,
+  .copy-feedback {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .motion-button:is(a[href], button:not(:disabled)):hover,
+  .interactive-tool-card:is(a[href]):hover,
+  .interactive-tool-card:is(a[href]):hover .motion-arrow,
+  .interactive-tool-card:is(a[href]):hover .motion-arrow-external {
+    transform: none;
+  }
+}
